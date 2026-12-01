@@ -1,0 +1,117 @@
+:root {
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: none;
+  transition: opacity 1.1s var(--smooth), transform 1.4s var(--smooth);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.js .reveal.is-done {
+  will-change: auto;
+}
+
+.js .section-head.reveal {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.js .section-head > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: none;
+  transition: opacity 1.1s var(--smooth), transform 1.4s var(--smooth);
+  will-change: opacity, transform;
+}
+
+.js .section-head.is-visible > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.js .section-head.is-visible > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.js .section-head.is-visible > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.js [data-r] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 1.1s var(--smooth), transform 1.4s var(--smooth);
+  will-change: opacity, transform;
+}
+
+.js [data-r].in {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-seq] > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 1.1s var(--smooth), transform 1.4s var(--smooth);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+  will-change: opacity, transform;
+}
+
+.js [data-seq].in > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js .step::before,
+.js .mn-steps li::before {
+  transition-timing-function: var(--smooth);
+}
+
+.js .hero-copy .lede,
+.js .hero-copy .stores,
+.js .hero-copy .hero-points,
+.js .hero-copy .hero-badge {
+  animation-timing-function: var(--smooth);
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+@keyframes visualIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .section-head > *,
+  .js [data-r],
+  .js [data-seq] > * {
+    opacity: 1;
+    transform: none;
+  }
+}

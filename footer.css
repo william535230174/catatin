@@ -1,0 +1,154 @@
+.cta {
+  padding: 56px;
+  border-radius: 28px;
+  background: linear-gradient(120deg, var(--blue-soft), var(--teal-soft));
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.cta h2 {
+  max-width: 16ch;
+}
+
+.cta .stores {
+  flex-wrap: nowrap;
+}
+
+.to-top {
+  background: var(--teal);
+  box-shadow: 0 14px 28px -12px rgba(11, 42, 91, 0.55), 0 0 0 4px #fff;
+}
+
+.to-top:hover {
+  background: var(--navy);
+}
+
+.ft {
+  position: relative;
+  padding: 88px 0 0;
+  overflow: clip;
+  border-top: 0;
+  background: #07142b;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ft::before {
+  content: "";
+  position: absolute;
+  top: -240px;
+  left: 50%;
+  width: 760px;
+  height: 380px;
+  margin-left: -380px;
+  background: radial-gradient(closest-side, rgba(18, 181, 165, 0.18), transparent);
+  pointer-events: none;
+}
+
+.ft .container {
+  position: relative;
+}
+
+.ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  gap: 64px;
+  padding-bottom: 64px;
+}
+
+.ft .brand {
+  margin-bottom: 28px;
+  color: #fff;
+}
+
+.ft .brand svg path:first-child {
+  stroke: #fff;
+}
+
+.ft-tag {
+  max-width: 16ch;
+  color: #fff;
+  font: 700 clamp(28px, 3.4vw, 42px) / 1.15 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.ft-tag em {
+  color: #5fe0d2;
+  font-style: normal;
+}
+
+.ft-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ft-col h4 {
+  margin: 0 0 8px;
+  color: rgba(255, 255, 255, 0.42);
+  font: 600 12px Inter, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ft-col a {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.5s var(--smooth);
+}
+
+.ft-col a:hover {
+  color: var(--teal);
+  transform: translateX(4px);
+}
+
+.ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+
+.ft-up {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.5s var(--smooth);
+}
+
+.ft-up:hover {
+  background: var(--teal);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .cta {
+    padding: 36px 24px;
+  }
+
+  .cta .stores {
+    flex-wrap: wrap;
+  }
+
+  .ft {
+    padding-top: 64px;
+  }
+
+  .ft-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .ft-intro {
+    grid-column: 1 / -1;
+  }
+}
