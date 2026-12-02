@@ -1,0 +1,131 @@
+.qa {
+  display: grid;
+  gap: 12px;
+}
+
+.qa details {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.35s var(--smooth), translate 0.45s var(--smooth);
+}
+
+.qa details:hover {
+  translate: 0 -2px;
+  box-shadow: 0 0 0 1px rgba(31, 78, 156, 0.45), 0 16px 28px -22px rgba(31, 78, 156, 0.4);
+}
+
+.qa details[open]:not(.is-closing) {
+  box-shadow: 0 0 0 1.5px var(--blue), 0 18px 34px -22px rgba(31, 78, 156, 0.5);
+}
+
+.js .qa details {
+  opacity: 0;
+}
+
+.js .qa.is-visible details {
+  animation: qaItem 1s var(--smooth) calc(var(--i, 0) * 0.14s + 0.1s) both;
+}
+
+.qa details:nth-child(2) {
+  --i: 1;
+}
+
+.qa details:nth-child(3) {
+  --i: 2;
+}
+
+.qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  color: var(--navy);
+  font: 700 17px/1.35 "Plus Jakarta Sans", Inter, sans-serif;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa summary:hover,
+.qa details[open]:not(.is-closing) summary {
+  color: var(--blue);
+}
+
+.qa summary::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--blue), var(--blue)) center / 12px 2px no-repeat,
+    linear-gradient(var(--blue), var(--blue)) center / 2px 12px no-repeat,
+    var(--blue-soft);
+  transition: transform 0.55s var(--smooth);
+}
+
+.qa summary:hover::after {
+  transform: scale(1.12);
+}
+
+.qa details[open]:not(.is-closing) summary::after {
+  transform: rotate(135deg);
+}
+
+.qa details[open]:not(.is-closing) summary:hover::after {
+  transform: rotate(135deg) scale(1.12);
+}
+
+.qa details p {
+  padding: 0 24px 22px;
+  color: var(--muted);
+  transition: opacity 0.25s;
+  animation: qaText 0.6s var(--smooth) 0.1s backwards;
+}
+
+.qa details.is-closing p {
+  opacity: 0;
+}
+
+@keyframes qaItem {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes qaText {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .qa summary {
+    padding: 18px 18px;
+    font-size: 16px;
+  }
+
+  .qa details p {
+    padding: 0 18px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .qa details {
+    opacity: 1;
+    animation: none !important;
+  }
+}
