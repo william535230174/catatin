@@ -93,43 +93,6 @@
     gap: 10px;
   }
 
-  .hero-stage {
-    min-height: 480px;
-  }
-
-  .orbit.o1 {
-    width: 340px;
-    height: 340px;
-  }
-
-  .device {
-    height: calc(var(--w) * 1.95);
-    margin-top: calc(var(--w) * -0.975);
-    padding: 7px;
-    border-radius: 38px;
-  }
-
-  .device.front {
-    --w: 232px;
-    left: calc(50% - 116px);
-  }
-
-  .device.back {
-    --w: 204px;
-    left: calc(50% + 44px);
-    rotate: 6deg;
-  }
-
-  .device-screen {
-    gap: 9px;
-    padding: 38px 12px 12px;
-    border-radius: 31px;
-  }
-
-  .fly-card {
-    width: 176px;
-  }
-
   .ab-top {
     gap: 22px;
   }

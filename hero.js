@@ -5,10 +5,9 @@
   const logo = document.getElementById("dLogo");
   const list = document.getElementById("dList");
   const bal = document.getElementById("dBal");
-  const out = document.getElementById("dOut");
   const fly = document.getElementById("fly");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const BASE = 4280000;
+  const BASE = 8450000;
   const SPENT = 1150000;
   const MAX_ROWS = 4;
 
@@ -20,7 +19,7 @@
       t: ["Pembayaran ke Gojek berhasil", "Payment to Gojek successful"],
       name: "Gojek",
       v: 30000,
-      cat: ["Go-Ride", "Go-Ride"],
+      cat: ["Transportasi", "Transportation"],
       via: "GoPay",
       top: 24
     },
@@ -60,8 +59,8 @@
   ];
 
   const history = [
-    { name: "Warteg Bahari", amount: -23000, cat: ["Makanan", "Food"], via: ["Tunai", "Cash"] },
-    { name: "Top up GoPay", amount: 200000, cat: ["Isi saldo", "Top up"], via: "BCA" }
+    { name: "Grab", amount: -24000, cat: ["Transportasi", "Transportation"], via: "BCA" },
+    { name: "Freelance income", amount: 1500000, cat: ["Pemasukan", "Income"], via: "BCA" }
   ];
 
   const text = (value) => (Array.isArray(value) ? L(...value) : value);
@@ -75,12 +74,20 @@
 
   const active = () => inView && !document.hidden;
 
+  const tones = {
+    Makanan: ["o", "food"],
+    Belanja: ["pk", "bag"],
+    Transportasi: ["bl", "car"],
+    Pemasukan: ["gr", "down"]
+  };
+
   const rowHtml = (tx, fresh) => {
     const negative = tx.amount < 0;
+    const [tone, ico] = tones[tx.cat[0]] || ["bl", "wallet"];
     return (
-      `<div class="d-row${fresh ? " enter" : ""}"><span class="avatar">${tx.name[0]}</span>` +
-      `<div class="row-info"><b>${tx.name}</b><small><span class="tag">${text(tx.cat)}</span> ${text(tx.via)}</small></div>` +
-      `<span class="amount ${negative ? "out" : "in"}">${negative ? "-" : "+"}${digits(Math.abs(tx.amount))}</span></div>`
+      `<div class="d-row${fresh ? " enter" : ""}"><span class="d-tile ${tone}"><svg class="i" viewBox="0 0 24 24"><use href="#i-${ico}"/></svg></span>` +
+      `<div class="row-info"><b>${tx.name}</b><small>${text(tx.cat)} · ${text(tx.via)}</small></div>` +
+      `<span class="amount ${negative ? "out" : "in"}">${negative ? "-" : "+"}${rupiah(Math.abs(tx.amount))}</span></div>`
     );
   };
 
@@ -91,7 +98,7 @@
 
   const paint = () => {
     bal.textContent = rupiah(money);
-    out.textContent = digits(spent);
+    out.textContent = digits(fromSpent + (spentTo - fromSpent) * eased);
   };
 
   const pulse = () => {

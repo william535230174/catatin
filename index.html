@@ -52,6 +52,15 @@
       <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
       <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol>
     </svg>
 
     <div class="progress" id="progress"></div>
@@ -113,42 +122,63 @@
             <div class="device-screen">
               <span class="device-island"></span>
 
-              <div class="d-head">
-                <div class="d-hello"><b data-en="Budgets">Anggaran</b><small data-en="This month">Bulan ini</small></div>
-                <span class="d-live"><i></i>Premium</span>
+              <div class="d-nav">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-left"/></svg>
+                <b data-en="Budget &amp; Savings">Anggaran &amp; Tabungan</b>
+                <span></span>
               </div>
 
-              <div class="d-card">
-                <div class="meta"><span class="m-name" data-en="Food">Makanan</span><span>620.000 / 900.000</span></div>
-                <div class="meter"><i style="width:69%"></i></div>
-                <div class="meta"><span class="m-name" data-en="Transport">Transportasi</span><span>310.000 / 400.000</span></div>
-                <div class="meter warn"><i style="width:78%"></i></div>
-                <div class="meta"><span class="m-name" data-en="Entertainment">Hiburan</span><span>85.000 / 250.000</span></div>
-                <div class="meter"><i style="width:34%"></i></div>
+              <div class="d-seg">
+                <span class="on" data-en="Budget">Anggaran</span>
+                <span data-en="Savings">Tabungan</span>
               </div>
 
-              <div class="d-chart">
-                <div class="d-chart-head"><b data-en="Last 7 days">7 hari terakhir</b><span>-8%</span></div>
-                <div class="d-bars">
-                  <i style="--h:42%;--n:0"></i>
-                  <i style="--h:66%;--n:1"></i>
-                  <i style="--h:38%;--n:2"></i>
-                  <i style="--h:80%;--n:3"></i>
-                  <i style="--h:54%;--n:4"></i>
-                  <i style="--h:92%;--n:5"></i>
-                  <i class="hot" style="--h:60%;--n:6"></i>
+              <div class="d-balance">
+                <div class="d-top"><span data-en="Monthly budget">Anggaran bulanan</span></div>
+                <div class="d-line"><strong>Rp3.000.000</strong><span data-en="80% used">80% terpakai</span></div>
+                <div class="d-pr"><i style="width:80%"></i></div>
+                <div class="d-sub"><span data-en="Rp600.000 remaining">Sisa Rp600.000</span></div>
+              </div>
+
+              <div class="d-sec"><b data-en="By category">Per kategori</b><span data-en="See all">Lihat semua</span></div>
+              <div class="d-cats">
+                <div class="d-cat">
+                  <div class="d-crow">
+                    <span class="d-tile o"><svg class="i" viewBox="0 0 24 24"><use href="#i-food"/></svg></span>
+                    <div class="row-info"><b data-en="Food">Makanan</b><small>Rp900.000 / Rp1.000.000</small></div>
+                    <em style="color:#d97706">90%</em>
+                  </div>
+                  <div class="d-bar"><i style="--w:90%;--c:#d97706"></i></div>
+                </div>
+                <div class="d-cat">
+                  <div class="d-crow">
+                    <span class="d-tile bl"><svg class="i" viewBox="0 0 24 24"><use href="#i-car"/></svg></span>
+                    <div class="row-info"><b data-en="Transportation">Transportasi</b><small>Rp300.000 / Rp500.000</small></div>
+                    <em style="color:#1f4e9c">60%</em>
+                  </div>
+                  <div class="d-bar"><i style="--w:60%;--c:#1f4e9c"></i></div>
+                </div>
+                <div class="d-cat">
+                  <div class="d-crow">
+                    <span class="d-tile pk"><svg class="i" viewBox="0 0 24 24"><use href="#i-bag"/></svg></span>
+                    <div class="row-info"><b data-en="Shopping">Belanja</b><small>Rp400.000 / Rp600.000</small></div>
+                    <em style="color:#c2255c">67%</em>
+                  </div>
+                  <div class="d-bar"><i style="--w:67%;--c:#c2255c"></i></div>
+                </div>
+                <div class="d-cat">
+                  <div class="d-crow">
+                    <span class="d-tile pu"><svg class="i" viewBox="0 0 24 24"><use href="#i-game"/></svg></span>
+                    <div class="row-info"><b data-en="Entertainment">Hiburan</b><small>Rp200.000 / Rp400.000</small></div>
+                    <em style="color:#6d4ad6">50%</em>
+                  </div>
+                  <div class="d-bar"><i style="--w:50%;--c:#6d4ad6"></i></div>
                 </div>
               </div>
 
-              <div class="d-bill">
-                <span class="d-bill-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span>
-                <div><b data-en="Electricity bill">Tagihan listrik</b><small data-en="Due in 3 days">Jatuh tempo 3 hari lagi</small></div>
-                <em>350.000</em>
-              </div>
-
-              <div class="d-tip">
-                <b data-en="Estimated completion">Perkiraan tercapai</b>
-                <span data-en="About 10 more months if you save Rp500.000 per month.">Sekitar 10 bulan lagi jika menabung Rp500.000 per bulan.</span>
+              <div class="d-btn">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+                <span data-en="Set new budget">Atur anggaran baru</span>
               </div>
             </div>
           </div>
@@ -156,39 +186,50 @@
           <div class="device front">
             <div class="device-screen">
               <span class="device-island"></span>
+
               <div class="d-head">
-                <span class="d-logo" id="dLogo">
-                  <svg viewBox="96 96 320 320" width="20" height="20">
-                    <path d="M339.4 172.6A118 118 0 1 0 339.4 339.4" fill="none" stroke="#0B2A5B" stroke-width="40" stroke-linecap="round"/>
-                    <path d="M214 262L248 296L326 218" fill="none" stroke="#12B5A5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <div class="d-hello"><b>Catatin</b><small data-en="Good morning">Halo, selamat pagi</small></div>
-                <span class="d-live"><i></i>Live</span>
+                <div class="d-hello">
+                  <b data-en="Hello, John Doe!">Halo, John Doe!</b>
+                  <small data-en="Let's check your finances today.">Yuk cek keuanganmu hari ini.</small>
+                </div>
+                <span class="d-bell" id="dLogo"><svg class="i" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span>
               </div>
 
               <div class="d-balance">
-                <small data-en="Total balance">Total saldo</small>
-                <strong id="dBal">Rp4.280.000</strong>
-                <div class="d-flow">
-                  <span><em data-en="Income">Pemasukan</em><b>8.500.000</b></span>
-                  <span><em data-en="Expense">Pengeluaran</em><b id="dOut">1.150.000</b></span>
+                <div class="d-top">
+                  <span data-en="Total balance">Total saldo</span>
+                  <svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg>
+                </div>
+                <strong id="dBal">Rp8.450.000</strong>
+                <div class="d-sub">
+                  <span data-en="Balance from 3 wallets">Saldo dari 3 dompet</span>
+                  <span data-en="Updated 14:30">Diperbarui 14:30</span>
                 </div>
               </div>
 
-              <div class="d-goal">
-                <div class="d-goal-meta"><span data-en="New laptop">Laptop baru</span><b>40%</b></div>
-                <div class="d-meter"><i></i></div>
+              <div class="d-sec"><b data-en="Your wallets">Dompetmu</b><span data-en="See all">Lihat semua</span></div>
+              <div class="d-wallets">
+                <div><span><i class="d-chip">BCA</i><em data-en="Bank">Bank</em></span><b>Rp5.000.000</b></div>
+                <div><span><i class="d-chip">GoPay</i><em data-en="E-wallet">E-wallet</em></span><b>Rp1.250.000</b></div>
+                <div><span><i class="d-chip">DANA</i><em data-en="E-wallet">E-wallet</em></span><b>Rp700.000</b></div>
               </div>
 
-              <div class="d-label" data-en="Latest transactions">Transaksi terbaru</div>
+              <div class="d-sec"><b data-en="Needs confirmation">Perlu konfirmasi</b><span class="d-count" data-en="2 transactions">2 transaksi</span></div>
+              <div class="d-confirm">
+                <span class="d-tile o"><svg class="i" viewBox="0 0 24 24"><use href="#i-food"/></svg></span>
+                <div class="row-info"><b>Kopi Kenangan</b><small data-en="Food &amp; beverages">Makanan &amp; minuman</small></div>
+                <em>Rp28.000</em>
+              </div>
+
+              <div class="d-sec"><b data-en="Recent transactions">Transaksi terbaru</b><span data-en="See all">Lihat semua</span></div>
               <div class="d-list" id="dList"></div>
 
               <div class="d-tabs">
-                <span class="on"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg></span>
-                <span><svg class="i" viewBox="0 0 24 24"><use href="#i-chart"/></svg></span>
-                <span class="cam"><svg class="i" viewBox="0 0 24 24"><use href="#i-camera"/></svg></span>
-                <span><svg class="i" viewBox="0 0 24 24"><use href="#i-wallet"/></svg></span>
+                <span class="on"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><em data-en="Home">Beranda</em></span>
+                <span><svg class="i" viewBox="0 0 24 24"><use href="#i-wallet"/></svg><em data-en="Wallets">Dompet</em></span>
+                <span class="fab"><svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+                <span><svg class="i" viewBox="0 0 24 24"><use href="#i-chat"/></svg><em>Chatbot</em></span>
+                <span><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><em data-en="Account">Akun</em></span>
               </div>
             </div>
           </div>
@@ -219,9 +260,9 @@
             <div class="ab-copy">
               <p data-en="Most people quit tracking their finances by the second week because it is all manual, even though every transaction already leaves a trace on their phone. Catatin reads your bank, e-wallet, and receipt notifications and records them for you, with more banks and e-wallets on the way.">Kebanyakan orang berhenti mencatat keuangan di minggu kedua karena semuanya manual, padahal setiap transaksi sudah meninggalkan jejak di HP. Catatin membaca notifikasi bank, e-wallet, dan struk lalu mencatatnya untukmu, dengan dukungan bank dan e-wallet yang terus bertambah.</p>
               <ul class="ab-facts">
-                <li><b>2029</b><span data-en="Founded in Jakarta">Berdiri di Jakarta</span></li>
-                <li><b>2</b><span data-en="Platforms: Android and iOS">Platform: Android dan iOS</span></li>
-                <li><b>0</b><span data-en="User data sold">Data pengguna dijual</span></li>
+                <li><b>2027</b><span data-en="Launched in Indonesia">Rilis Aplikasi</span></li>
+                <li><b>5 Juta+</b><span data-en="Users across Indonesia">Pengguna di seluruh Indonesia</span></li>
+                <li><b>50+</b><span data-en="Banks and e-wallets supported">Bank dan e-wallet didukung</span></li>
               </ul>
             </div>
           </div>
