@@ -300,3 +300,268 @@
     animation: none;
   }
 }
+
+.slide-phone .screen {
+  gap: 8px;
+  padding: 38px 12px 0;
+  background: #f6f8fc;
+}
+
+.slide-phone .screen > .p-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slide-phone .d-hello b.p-title {
+  font-size: 15px;
+}
+
+.p-card {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8ecf4;
+}
+
+.p-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p-sub {
+  display: block;
+  color: #5f6b85;
+  font-size: 9px;
+}
+
+.p-big {
+  display: block;
+  margin: 4px 0 2px;
+  color: #0f1b3d;
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.p-in,
+.p-out {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.p-in {
+  color: #1e8a52;
+}
+
+.p-out {
+  color: #d93636;
+}
+
+.p-pct {
+  color: #0f9f86;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.p-sync {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #e5f6ec;
+  color: #1e8a52;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.p-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.p-chips span {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #d9dfec;
+  color: #1f4e9c;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.p-chips .a {
+  background: #1f4e9c;
+  color: #fff;
+  box-shadow: none;
+}
+
+.d-sec .p-auto {
+  padding: 1px 7px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #d9dfec;
+  color: #5f6b85;
+  font-size: 8px;
+}
+
+.d-tile b {
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.p-body .d-list {
+  height: auto;
+}
+
+.slide-phone .viewfinder {
+  place-content: stretch;
+  padding: 12px;
+  border-radius: 14px;
+  background: #0f2557;
+  color: #fff;
+}
+
+.p-frame {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.p-frame b {
+  font-size: 11.5px;
+}
+
+.p-frame small {
+  font-size: 9.5px;
+  opacity: 0.8;
+}
+
+.slide-phone .bubble {
+  font-size: 10.5px;
+}
+
+.slide-phone .bubble.bot {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8ecf4;
+}
+
+.slide-phone .bubble .meter {
+  margin: 8px 0 0;
+}
+
+.p-online {
+  display: block;
+  color: #1e8a52;
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.p-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: auto -12px 0;
+  padding: 8px 12px 12px;
+  border-top: 1px solid #e8ecf4;
+  background: #fff;
+}
+
+.p-input span {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #d9dfec;
+  color: #5f6b85;
+  font-size: 10px;
+}
+
+.p-input i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1f4e9c;
+  color: #fff;
+}
+
+.apps {
+  display: grid;
+  gap: 6px;
+}
+
+.p-app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e8ecf4;
+  color: #0f1b3d;
+  font: 600 10.5px Inter, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.slide-phone .sw.on {
+  background: #1f4e9c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan[data-state="scan"] .s-scan,
+  .scan[data-state="saved"] .s-saved {
+    animation: itemIn 0.5s var(--smooth) both;
+  }
+
+  .scan[data-state="result"] .s-result > * {
+    animation: itemIn 0.6s var(--smooth) both;
+  }
+
+  .scan[data-state="result"] .s-result > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .scan[data-state="result"] .s-result > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .scan[data-state="result"] .s-result > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .scan[data-state="result"] .s-result > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
+  .scan[data-state="result"] .s-result > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+
+  .scan[data-state="saved"] .check {
+    animation: logoPop 0.7s var(--ease) 0.1s both;
+  }
+}

@@ -123,9 +123,29 @@ function buildTable() {
   ).join("");
 }
 
-const row = (name, sub, v, cls = "") =>
-  `<div class="row ${cls}"><span class="avatar">${name[0]}</span><div class="row-info"><b>${name}</b><small>${sub}</small></div>` +
-  `<span class="amount ${v < 0 ? "out" : "in"}">${v < 0 ? "-" : "+"}${digits(Math.abs(v))}</span></div>`;
+const TONE = {
+  Makanan: ["o", "food"],
+  Belanja: ["pk", "bag"],
+  Transportasi: ["bl", "car"],
+  Hiburan: ["pu", "game"],
+  Pemasukan: ["gr", "down"],
+  "Isi saldo": ["gr", "down"]
+};
+
+const row = (name, sub, v, cls = "", cat = []) => {
+  const [tone, ico] = TONE[cat[0]] || ["bl", "wallet"];
+  return `<div class="d-row ${cls}"><span class="d-tile ${tone}">${icon(ico)}</span><div class="row-info"><b>${name}</b><small>${sub}</small></div>` +
+    `<span class="amount ${v < 0 ? "out" : "in"}">${v < 0 ? "-" : "+"}${digits(Math.abs(v))}</span></div>`;
+};
+
+const navBar = (title) => `<div class="d-nav">${icon("left")}<b>${title}</b><span></span></div>`;
+
+const tabBar = (on) => {
+  const items = [["home", "Beranda", "Home"], ["wallet", "Dompet", "Wallets"], null, ["chat", "Chatbot", "Chatbot"], ["user", "Akun", "Account"]];
+  return `<div class="d-tabs">` + items.map((it, i) => it
+    ? `<span class="${i === on ? "on" : ""}">${icon(it[0])}<em>${L(it[1], it[2])}</em></span>`
+    : `<span class="fab">${icon("plus")}</span>`).join("") + `</div>`;
+};
 
 const slide = (tag, title, text, ctl, screen) => h(
   `<div class="slide"><div class="slide-grid"><div class="slide-copy"><p class="eyebrow">${tag}</p><h3>${title}</h3><p class="lede">${text}</p>${ctl}</div>` +
@@ -134,9 +154,13 @@ const slide = (tag, title, text, ctl, screen) => h(
 
 function sAuto() {
   const items = [
-    { w: "GoPay", t: ["Pembayaran ke Gojek berhasil", "Payment to Gojek successful"], n: "Gojek", v: 30000, c: ["Go-Ride", "Go-Ride"] },
+    { w: "GoPay", t: ["Pembayaran ke Gojek berhasil", "Payment to Gojek successful"], n: "Gojek", v: 30000, c: ["Transportasi", "Transportation"] },
     { w: "BCA", t: ["Debit di Indomaret", "Debit at Indomaret"], n: "Indomaret", v: 48500, c: ["Belanja", "Shopping"] },
     { w: "OVO", t: ["Pembayaran ke Kopi Kenangan", "Payment to Kopi Kenangan"], n: "Kopi Kenangan", v: 24000, c: ["Makanan", "Food"] }
+  ];
+  const history = [
+    ["Grab", -24000, ["Transportasi", "Transportation"], "BCA"],
+    ["Freelance income", 1500000, ["Pemasukan", "Income"], "BCA"]
   ];
   const s = slide(
     L("Tercatat otomatis", "Auto-recorded"),
@@ -147,24 +171,26 @@ function sAuto() {
       "Ini simulasi. Pembacaan notifikasi tersedia di Android; di iOS, catat lewat foto struk, impor mutasi, atau input manual.",
       "This is a simulation. Notification reading is available on Android; on iOS, record via receipt photos, statement import, or manual entry.")}</p>` +
     `<button class="link-btn" type="button">${L("Ulangi", "Reset")}</button>`,
-    `<div class="screen-title">Catatin</div><div class="balance"><small>${L("Total saldo", "Total balance")}</small><strong>Rp4.280.000</strong></div>` +
-    `<div class="label">${L("Tercatat hari ini", "Recorded today")}</div><div class="list"></div>`
+    `<div class="d-head"><div class="d-hello"><b>${L("Halo, John Doe!", "Hello, John Doe!")}</b><small>${L("Yuk cek keuanganmu hari ini.", "Let's check your finances today.")}</small></div><span class="d-bell">${icon("bell")}</span></div>` +
+    `<div class="d-balance"><div class="d-top"><span>${L("Total saldo", "Total balance")}</span>${icon("eye")}</div><strong>Rp8.450.000</strong>` +
+    `<div class="d-sub"><span>${L("Saldo dari 3 dompet", "Balance from 3 wallets")}</span><span>${L("Diperbarui 14.30", "Updated 14:30")}</span></div></div>` +
+    `<div class="d-sec"><b>${L("Transaksi terbaru", "Recent transactions")}</b><span>${L("Lihat semua", "See all")}</span></div>` +
+    `<div class="list d-list"></div>${tabBar(0)}`
   );
-  const stack = $(".stack", s), list = $(".list", s), bal = $(".balance strong", s);
+  const stack = $(".stack", s), list = $(".list", s), bal = $(".d-balance strong", s);
   let money;
   const reset = () => {
-    money = 4280000;
+    money = 8450000;
     bal.textContent = rupiah(money);
-    list.innerHTML = `<p class="empty">${L("Belum ada. Ketuk Catat pada notifikasi.", "Nothing yet. Tap Record on a notification.")}</p>`;
+    list.innerHTML = history.map(([n, v, c, w]) => row(n, `${L(...c)} · ${w}`, v, "", c)).join("");
     stack.innerHTML = "";
     items.forEach((it) => {
       const b = h(`<button class="notif" type="button"><span><b>${it.w}</b><small>${L(...it.t)} ${rupiah(it.v)}</small></span><span class="notif-cta">${L("Catat", "Record")}</span></button>`);
       b.onclick = () => {
         b.classList.add("is-done");
-        $(".empty", list)?.remove();
         money -= it.v;
         bal.textContent = rupiah(money);
-        list.insertAdjacentHTML("afterbegin", row(it.n, `<span class="tag">${L(...it.c)}</span> ${it.w}`, -it.v, "fresh"));
+        list.insertAdjacentHTML("afterbegin", row(it.n, `${L(...it.c)} · ${it.w}`, -it.v, "enter", it.c));
       };
       stack.append(b);
     });
@@ -181,22 +207,23 @@ function sScan() {
     L("Item, jumlah, harga, PPN, dan total terbaca otomatis. Cocok untuk belanja tunai, di Android dan iOS.",
       "Items, quantities, prices, VAT, and total are read automatically. Great for cash purchases, on Android and iOS."),
     `<button class="btn" type="button">${L("Foto struk", "Scan receipt")}</button>`,
-    `<div class="screen-title">${L("Hasil baca struk", "Scan result")}</div>
-    <div class="scan" data-state="idle">
-      <div class="viewfinder s-idle">${icon("camera")}${L("Arahkan kamera ke struk belanja", "Point the camera at your receipt")}</div>
-      <div class="viewfinder s-scan"><span class="scanline"></span>${L("Membaca struk…", "Reading receipt…")}</div>
+    `${navBar(L("Foto Struk", "Receipt Photo"))}
+    <div class="scan p-body" data-state="idle">
+      <div class="viewfinder s-idle"><div class="p-frame">${icon("camera")}<b>${L("Letakkan struk di dalam bingkai", "Place the receipt in the frame")}</b><small>${L("Pastikan teks tajam dan terang", "Make sure the text is sharp and well lit")}</small></div></div>
+      <div class="viewfinder s-scan"><span class="scanline"></span><div class="p-frame"><b>${L("Membaca struk…", "Reading receipt…")}</b></div></div>
       <div class="s-result">
-        <div class="receipt">
+        <div class="p-card p-row"><span class="d-tile pk">${icon("bag")}</span><div class="row-info"><b>Alfamart</b><small>${L("Pengeluaran", "Expense")} · ${L("Tunai", "Cash")}</small></div><em class="p-out">-Rp86.025</em></div>
+        <div class="p-card receipt">
           <div><span>${L("Roti tawar × 1", "Bread × 1")}</span><span>18.500</span></div>
           <div><span>${L("Susu UHT × 2", "UHT milk × 2")}</span><span>28.000</span></div>
           <div><span>${L("Telur × 1", "Eggs × 1")}</span><span>31.000</span></div>
-          <div class="muted"><span>Subtotal</span><span>77.500</span></div>
           <div class="muted"><span>${L("PPN 11%", "VAT 11%")}</span><span>8.525</span></div>
           <div class="total"><span>Total</span><span>86.025</span></div>
         </div>
-        <div><span class="tag">${L("Belanja", "Shopping")}</span> <span class="tag">${L("Dompet: Tunai", "Wallet: Cash")}</span></div>
+        <div class="d-sec"><b>${L("Kategori transaksi", "Transaction category")}</b><span class="p-auto">Auto</span></div>
+        <div class="p-chips"><span class="a">${L("Belanja", "Shopping")}</span><span>${L("Makanan", "Food")}</span><span>${L("Transportasi", "Transportation")}</span></div>
         <div class="note"><b>${L("Cek dan koreksi", "Review and correct")}</b>${L("Pastikan item dan total sudah sesuai sebelum disimpan.", "Make sure the items and total are correct before saving.")}</div>
-        <button class="btn btn-sm" type="button" data-save>${L("Simpan transaksi", "Save transaction")}</button>
+        <button class="btn btn-sm" type="button" data-save>${L("Konfirmasi", "Confirm")}</button>
       </div>
       <div class="s-saved"><span class="check">${icon("check")}</span><b>${L("Tersimpan", "Saved")}</b><span>${L("Belanja", "Shopping")} -Rp86.025</span></div>
     </div>`
@@ -223,7 +250,11 @@ function sScan() {
 
 function sBudget() {
   const mk = () => ({ food: [620000, 900000], trans: [310000, 400000], fun: [85000, 250000] });
-  const names = { food: ["Makanan", "Food"], trans: ["Transportasi", "Transport"], fun: ["Hiburan", "Entertainment"] };
+  const meta = {
+    food: [["Makanan", "Food"], "o", "food", "#d97706"],
+    trans: [["Transportasi", "Transportation"], "bl", "car", "#1f4e9c"],
+    fun: [["Hiburan", "Entertainment"], "pu", "game", "#6d4ad6"]
+  };
   const goal = 8000000, start = 3200000, step = 500000;
   let b = mk(), saved = start;
   const s = slide(
@@ -236,29 +267,39 @@ function sBudget() {
       <button class="btn btn-outline" type="button" data-k="trans" data-v="30000">${L("Ojek Rp30.000", "Ride Rp30.000")}</button>
       <button class="btn" type="button" data-save>${L("Tabung Rp500.000", "Save Rp500.000")}</button>
     </div><button class="link-btn" type="button">${L("Ulangi", "Reset")}</button>`,
-    `<div class="screen-title">${L("Anggaran dan tabungan", "Budget and savings")}</div><div class="budget"></div>`
+    `${navBar(L("Anggaran &amp; Tabungan", "Budget &amp; Savings"))}<div class="d-seg"><span class="on">${L("Anggaran", "Budget")}</span><span>${L("Tabungan", "Savings")}</span></div><div class="p-body budget"></div>`
   );
-  const root = $(".budget", s);
+  const root = $(".p-body", s);
   const render = () => {
-    let warning = "", html = "";
-    Object.entries(b).forEach(([k, [used, limit]]) => {
-      const p = (used / limit) * 100;
-      const state = p >= 100 ? "over" : p >= 80 ? "warn" : "";
-      if (state && !warning) {
+    const used = Object.values(b).reduce((a, [u]) => a + u, 0);
+    const limit = Object.values(b).reduce((a, [, l]) => a + l, 0);
+    const pct = Math.round((used / limit) * 100);
+    let warning = "";
+    const rows = Object.entries(b).map(([k, [u, l]]) => {
+      const p = (u / l) * 100;
+      const [name, tone, ico, color] = meta[k];
+      const c = p >= 100 ? "#d93636" : p >= 80 ? "#d97706" : color;
+      if (p >= 80 && !warning) {
         warning = `<b>${p >= 100 ? L("Batas terlewati", "Limit exceeded") : L("Hampir habis", "Almost used up")}</b>` +
-          L(`${names[k][0]} sudah ${Math.round(p)}% dari batas.`, `${names[k][1]} is at ${Math.round(p)}% of its limit.`);
+          L(`${name[0]} sudah ${Math.round(p)}% dari batas.`, `${name[1]} is at ${Math.round(p)}% of its limit.`);
       }
-      html += `<div class="meta">${L(...names[k])}<span>${digits(used)} / ${digits(limit)}</span></div><div class="meter ${state}"><i style="width:${Math.min(p, 100)}%"></i></div>`;
-    });
+      return `<div class="d-cat"><div class="d-crow"><span class="d-tile ${tone}">${icon(ico)}</span><div class="row-info"><b>${L(...name)}</b><small>${rupiah(u)} / ${rupiah(l)}</small></div><em style="color:${c}">${Math.round(p)}%</em></div>` +
+        `<div class="d-bar"><i style="--w:${Math.min(p, 100)}%;--c:${c};animation:none"></i></div></div>`;
+    }).join("");
     const months = Math.ceil((goal - saved) / step);
     const forecast = months > 0
       ? L(`Sekitar ${months} bulan lagi jika menabung Rp500.000 per bulan.`, `About ${months} more months if you save Rp500.000 per month.`)
       : L("Target tabungan tercapai!", "Savings goal reached!");
-    html += `<div class="label spaced">${L("Target tabungan", "Savings goal")}</div>` +
-      `<div class="meta">${L("Laptop baru", "New laptop")}<span>${digits(saved)} / ${digits(goal)}</span></div>` +
-      `<div class="meter teal"><i style="width:${(saved / goal) * 100}%"></i></div>`;
-    html += warning ? `<div class="note warn">${warning}</div>` : `<div class="note"><b>${L("Perkiraan tercapai", "Estimated completion")}</b>${forecast}</div>`;
-    root.innerHTML = html;
+    const left = Math.max(limit - used, 0);
+    root.innerHTML =
+      `<div class="d-balance"><div class="d-top"><span>${L("Anggaran bulanan", "Monthly budget")}</span></div>` +
+      `<div class="d-line"><strong>${rupiah(limit)}</strong><span>${pct}% ${L("terpakai", "used")}</span></div>` +
+      `<div class="d-pr"><i style="width:${Math.min(pct, 100)}%;animation:none"></i></div>` +
+      `<div class="d-sub"><span>${L(`Sisa ${rupiah(left)}`, `${rupiah(left)} remaining`)}</span></div></div>` +
+      `<div class="d-cats">${rows}</div>` +
+      `<div class="p-card"><div class="p-row"><span class="d-tile gr">${icon("target")}</span><div class="row-info"><b>${L("Laptop baru", "New laptop")}</b><small>${rupiah(saved)} / ${rupiah(goal)}</small></div><em class="p-pct">${Math.round((saved / goal) * 100)}%</em></div>` +
+      `<div class="d-bar" style="margin-top:8px"><i style="--w:${(saved / goal) * 100}%;--c:#0f9f86;animation:none"></i></div></div>` +
+      (warning ? `<div class="note warn">${warning}</div>` : `<div class="note"><b>${L("Perkiraan tercapai", "Estimated completion")}</b>${forecast}</div>`);
   };
   $$("[data-k]", s).forEach((btn) => btn.onclick = () => { b[btn.dataset.k][0] += Number(btn.dataset.v); render(); });
   $("[data-save]", s).onclick = () => { saved = Math.min(saved + step, goal); render(); };
@@ -268,33 +309,43 @@ function sBudget() {
 }
 
 function sWallet() {
+  const food = ["Makanan", "Food"], ride = ["Transportasi", "Transportation"], inc = ["Pemasukan", "Income"];
   const W = [
-    { n: "BCA", b: 3120000, tx: [["Indomaret", -48500, ["Belanja", "Shopping"]], ["Uang saku", 500000, ["Pemasukan", "Income"]]] },
-    { n: "GoPay", b: 420000, tx: [["Gojek", -30000, ["Go-Ride", "Go-Ride"]], ["Top up", 200000, ["Isi saldo", "Top up"]]] },
-    { n: "OVO", b: 740000, tx: [["Kopi Kenangan", -24000, ["Makanan", "Food"]], ["Cashback", 15000, ["Pemasukan", "Income"]]] }
+    { n: "BCA", k: "Bank", ini: "BC", b: 5000000, i: 2500000, e: 1250000, tx: [["Grab", -24000, ride, "26 Nov"], ["Freelance income", 1500000, inc, "23 Nov"], ["Indomaret", -48500, ["Belanja", "Shopping"], "22 Nov"]] },
+    { n: "GoPay", k: "E-wallet", ini: "GP", b: 1250000, i: 200000, e: 58000, tx: [["Kopi Kenangan", -28000, food, "26 Nov"], ["Gojek", -30000, ride, "25 Nov"], ["Top up", 200000, ["Isi saldo", "Top up"], "24 Nov"]] },
+    { n: "DANA", k: "E-wallet", ini: "DN", b: 700000, i: 15000, e: 23000, tx: [["Warteg Bahari", -23000, food, "26 Nov"], ["Cashback", 15000, inc, "24 Nov"]] }
   ];
+  const total = W.reduce((a, w) => a + w.b, 0);
   const s = slide(
     L("Saldo per dompet", "Wallet balances"),
     L("Setiap dompet terpisah dan jelas.", "Every wallet, separate and clear."),
-    L("BCA, GoPay, OVO, dan dompet lain punya saldo dan riwayat sendiri. Pilih dompet untuk melihatnya.",
-      "BCA, GoPay, OVO, and other wallets each have their own balance and history. Pick a wallet to see it."),
+    L("BCA, GoPay, DANA, dan dompet lain punya saldo dan riwayat sendiri. Pilih dompet untuk melihatnya.",
+      "BCA, GoPay, DANA, and other wallets each have their own balance and history. Pick a wallet to see it."),
     `<div class="actions"></div>`,
-    `<div class="screen-title">${L("Saldo dompet", "Wallet balance")}</div><div class="balance"><small></small><strong></strong></div><div class="label">${L("Riwayat", "History")}</div><div class="list"></div>`
+    `<div class="p-body"></div>${tabBar(1)}`
   );
-  const opts = $(".actions", s);
+  const root = $(".p-body", s), opts = $(".actions", s);
   let sel = -1;
+  const overview = () =>
+    `<div class="d-hello"><b class="p-title">${L("Dompet", "Wallets")}</b><small>${L("Pantau saldo semua dompetmu", "Track balances across all your wallets")}</small></div>` +
+    `<div class="p-card"><small class="p-sub">${L("Total saldo semua dompet", "Total balance across all wallets")}</small><strong class="p-big">${rupiah(total)}</strong></div>` +
+    `<div class="d-list">${W.map((w) => `<div class="d-row"><span class="d-tile bl"><b>${w.ini}</b></span><div class="row-info"><b>${w.n} <i class="p-sync">Synced</i></b><small>${w.k}</small></div><span class="amount">${rupiah(w.b)}</span></div>`).join("")}</div>`;
+  const detail = (w) =>
+    navBar(w.n) +
+    `<div class="p-card"><div class="p-row"><span class="d-tile bl"><b>${w.ini}</b></span><div class="row-info"><b>${w.n}</b><small>${w.k}</small></div><i class="p-sync">${L("Terhubung", "Connected")}</i></div>` +
+    `<strong class="p-big">${rupiah(w.b)}</strong><small class="p-sub">${L("Diperbarui hari ini, 14.30", "Last updated today, 14:30")}</small></div>` +
+    `<div class="p-two"><div class="p-card"><small class="p-sub">${L("Pemasukan bulan ini", "Income this month")}</small><b class="p-in">+${rupiah(w.i)}</b></div>` +
+    `<div class="p-card"><small class="p-sub">${L("Pengeluaran bulan ini", "Expenses this month")}</small><b class="p-out">-${rupiah(w.e)}</b></div></div>` +
+    `<div class="d-sec"><b>${L("Riwayat transaksi", "Transaction history")}</b></div>` +
+    `<div class="d-list">${w.tx.map(([n, v, c, d]) => row(n, `${L(...c)} · ${d}`, v, "", c)).join("")}</div>`;
   const render = () => {
-    const all = sel < 0;
-    const wallets = all ? W : [W[sel]];
-    $(".balance small", s).textContent = all ? L("Semua dompet", "All wallets") : W[sel].n;
-    $(".balance strong", s).textContent = rupiah(wallets.reduce((a, w) => a + w.b, 0));
-    $(".list", s).innerHTML = wallets.flatMap((w) => w.tx.map(([n, v, c]) => row(n, `<span class="tag">${L(...c)}</span> ${w.n}`, v))).slice(0, 4).join("");
-    [...opts.children].forEach((b, i) => b.classList.toggle("btn-outline", i - 1 !== sel));
+    root.innerHTML = sel < 0 ? overview() : detail(W[sel]);
+    [...opts.children].forEach((bt, i) => bt.classList.toggle("btn-outline", i - 1 !== sel));
   };
   [L("Semua", "All"), ...W.map((w) => w.n)].forEach((label, i) => {
-    const b = h(`<button class="btn btn-sm btn-outline" type="button">${label}</button>`);
-    b.onclick = () => { sel = i - 1; render(); };
-    opts.append(b);
+    const bt = h(`<button class="btn btn-sm btn-outline" type="button">${label}</button>`);
+    bt.onclick = () => { sel = i - 1; render(); };
+    opts.append(bt);
   });
   render();
   return s;
@@ -303,7 +354,7 @@ function sWallet() {
 function sChat() {
   const pairs = [
     [["Bulan ini aku boros di mana?", "Where am I overspending this month?"],
-     ["Pengeluaran terbesarmu di Makanan, Rp620.000 dari batas Rp900.000. Mau kuberi ide untuk menekannya?", "Your biggest spending is Food, Rp620.000 of your Rp900.000 limit. Want ideas to bring it down?"]],
+     ["Pengeluaran terbesarmu di Makanan, Rp620.000 dari batas Rp900.000. Mau kuberi ide untuk menekannya?", "Your biggest spending is Food, Rp620.000 of your Rp900.000 limit. Want ideas to bring it down?"], 69],
     [["Bagaimana cara menekannya?", "How can I cut it down?"],
      ["Coba batasi makan di luar Rp30.000 per hari. Ini saran edukasi, bukan nasihat keuangan berlisensi.", "Try capping eating out at Rp30.000 per day. This is educational guidance, not licensed financial advice."]],
     [["Kapan laptopku tercapai?", "When will I reach my laptop goal?"],
@@ -315,21 +366,23 @@ function sChat() {
     L("Pilih pertanyaan. Jawabannya bersifat edukasi, bukan nasihat keuangan berlisensi.",
       "Pick a question. Answers are educational, not licensed financial advice."),
     `<div class="stack"></div>`,
-    `<div class="screen-title">Chatbot <span class="tag">Premium</span></div><div class="chat"></div><div class="fake-input">${L("Pilih pertanyaan", "Pick a question")}</div>`
+    `<div class="d-nav">${icon("left")}<b>Catatin Assistant<small class="p-online">Online</small></b><span></span></div><div class="chat"></div>` +
+    `<div class="p-input"><span>${L("Pilih pertanyaan", "Pick a question")}</span><i>${icon("send")}</i></div>`
   );
   const chat = $(".chat", s);
-  const bubble = (kind, text) => {
-    const d = h(`<div class="bubble ${kind}"></div>`);
-    d.textContent = text;
+  const bubble = (kind, text, pct) => {
+    const d = h(`<div class="bubble ${kind}"><span></span>${pct ? `<div class="meter warn"><i style="width:${pct}%"></i></div>` : ""}</div>`);
+    $("span", d).textContent = text;
     chat.append(d);
     while (chat.children.length > 4) chat.firstChild.remove();
   };
-  pairs.forEach(([q, a]) => {
+  bubble("bot", L("Halo! Ada yang bisa kubantu hari ini?", "Hello! How can I help you today?"));
+  pairs.forEach(([q, a, pct]) => {
     const chip = h(`<button class="chip" type="button">${L(...q)}</button>`);
     chip.onclick = () => {
       chip.classList.add("is-used");
       bubble("user", L(...q));
-      setTimeout(() => bubble("bot", L(...a)), 600);
+      setTimeout(() => bubble("bot", L(...a), pct), 600);
     };
     $(".stack", s).append(chip);
   });
@@ -337,7 +390,7 @@ function sChat() {
 }
 
 function sPrivacy() {
-  const apps = [["BCA mobile", true], ["GoPay", true], ["OVO", true], ["DANA", false]];
+  const apps = [["BCA", true], ["GoPay", true], ["OVO", false], ["DANA", false]];
   const s = slide(
     L("Privasi terjaga", "Privacy first"),
     L("Kamu yang pegang kendali.", "You stay in control."),
@@ -347,15 +400,15 @@ function sPrivacy() {
       <li>${L("Datamu tidak dijual dan akun bisa dihapus kapan saja", "Your data is never sold and you can delete your account anytime")}</li>
       <li>${L("Catatin tidak memegang uangmu dan tidak menyimpan kata sandi bank atau e-wallet", "Catatin never holds your money or stores bank or e-wallet passwords")}</li>
     </ul><p class="hint">${L("Ketuk saklar di layar ponsel untuk mencoba.", "Tap a switch on the phone to try it.")}</p>`,
-    `<div class="screen-title">${L("Aplikasi yang dibaca", "Apps being read")}</div><div class="apps"></div>` +
-    `<div class="note"><b>${L("Diproses di HP", "Processed on your phone")}</b>${L("Teks mentah notifikasi dibuang setelah dicatat.", "Raw notification text is discarded once recorded.")}</div>`
+    `${navBar(L("Izin dan sumber data", "Permissions and data sources"))}` +
+    `<div class="d-hello"><b class="p-title">${L("Pelacakan otomatis", "Automatic tracking")}</b><small>${L("Pilih aplikasi yang boleh dibaca Catatin.", "Choose which apps Catatin can read.")}</small></div>` +
+    `<div class="p-card p-row"><span class="d-tile bl">${icon("shield")}</span><div class="row-info"><b>${L("Akses notifikasi", "Notification access")}</b><small>${L("Khusus perangkat Android", "Android devices only")}</small></div><span class="sw on"></span></div>` +
+    `<div class="d-sec"><b>${L("Aplikasi yang diizinkan", "Allowed apps")}</b></div><div class="apps"></div>` +
+    `<div class="note"><b>${L("Diproses di HP", "Processed on your phone")}</b>${L("Teks mentah notifikasi dibuang setelah dicatat. Pengaturan ini bisa diubah kapan saja.", "Raw notification text is discarded once recorded. You can change these settings anytime.")}</div>`
   );
-  apps.forEach(([name, on], i) => {
-    const r = h(`<button class="row app" type="button"><span class="avatar">${name[0]}</span><div class="row-info"><b>${name}</b><small></small></div><span class="sw"></span></button>`);
-    const paint = () => {
-      $(".sw", r).classList.toggle("on", apps[i][1]);
-      $("small", r).textContent = apps[i][1] ? L("Dibaca", "Being read") : L("Tidak dibaca", "Not read");
-    };
+  apps.forEach(([name], i) => {
+    const r = h(`<button class="p-app" type="button"><span>${name}</span><span class="sw"></span></button>`);
+    const paint = () => $(".sw", r).classList.toggle("on", apps[i][1]);
     r.onclick = () => { apps[i][1] = !apps[i][1]; paint(); };
     paint();
     $(".apps", s).append(r);
