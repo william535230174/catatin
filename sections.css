@@ -390,3 +390,41 @@
     animation: none;
   }
 }
+
+.plan-year {
+  position: relative;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border: 1.5px dashed #12B5A5;
+  border-radius: 14px;
+  background: rgba(18, 181, 165, 0.08);
+}
+.plan-year-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #12B5A5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.plan-year-price {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0B2A5B;
+}
+.plan-year-price small {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.plan-year-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
